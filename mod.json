@@ -1,0 +1,28 @@
+{
+	"geode": "5.6.1",
+	"gd": {
+		"win": "2.2081"
+	},
+	"id": "chizz.no-orb-effects",
+	"name": "No Orb Effects",
+	"version": "v1.0.2",
+	"developer": "chizz",
+	"description": "Disable orb related effects.",
+	"settings": {
+		"disable-orb-ring": {
+			"type": "bool",
+			"name": "Disable Orb Ring",
+			"description": "Disable the orb ring that happens when you touch an orb.",
+			"default": true
+		},
+		"disable-dash-boom": {
+			"type": "bool",
+			"name": "Disable Dash Boom",
+			"description": "Disable the boom effect that happens when you start dashing.",
+			"default": true
+		}
+	},
+	"tags": [
+		"gameplay", "offline", "performance"
+	]
+}
