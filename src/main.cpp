@@ -24,14 +24,14 @@ $execute {
 	auto dashBoomPatch = dashBoomPatchResult.unwrap();
 
 	if (!Mod::get()->getSettingValue<bool>("disable-dash-boom")) {
-		dashBoomPatch->disable();
+		static_cast<void>(dashBoomPatch->disable());
 	}
 
 	listenForSettingChanges<bool>("disable-dash-boom", [dashBoomPatch](bool value) {
 		if (value) {
-			dashBoomPatch->enable();
+			static_cast<void>(dashBoomPatch->enable());
 		} else {
-			dashBoomPatch->disable();
+			static_cast<void>(dashBoomPatch->disable());
 		}
 	});
 }
