@@ -1,5 +1,6 @@
 #include <Geode/Geode.hpp>
 #include <Geode/modify/RingObject.hpp>
+#include <Geode/modify/PlayerObject.hpp>
 
 using namespace geode::prelude;
 
@@ -11,27 +12,15 @@ class $modify(RingObject) {
 	}
 };
 
-$execute {
-	auto dashBoomPatchResult = 
-	Mod::get()->patch(reinterpret_cast<void*>(base::get() + 0x395e5f),
-	{ 0x90, 0xe9, 0x14, 0x02, 0x00, 0x00 });
-
-	if (dashBoomPatchResult.isErr()) {
-		log::error("Failed to patch PlayerObject::startDashing");
-		return;
-	}
-
-	auto dashBoomPatch = dashBoomPatchResult.unwrap();
-
-	if (!Mod::get()->getSettingValue<bool>("disable-dash-boom")) {
-		static_cast<void>(dashBoomPatch->disable());
-	}
-
-	listenForSettingChanges<bool>("disable-dash-boom", [dashBoomPatch](bool value) {
-		if (value) {
-			static_cast<void>(dashBoomPatch->enable());
-		} else {
-			static_cast<void>(dashBoomPatch->disable());
-		}
-	});
-}
+class $modify(PlayerObject) {
+    void ringJump(RingObject* object, bool skipCheck) {
+        if (Mod::get()->getSettingValue<bool>("disable-orb-click-effects") && object) {
+            bool original = object->m_hasNoEffects;
+            object->m_hasNoEffects = true;
+            PlayerObject::ringJump(object, skipCheck);
+            object->m_hasNoEffects = original;
+        } else {
+            PlayerObject::ringJump(object, skipCheck);
+        }
+    }
+};
